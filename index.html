@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>پیام اسلام | تشکل فرهنگی</title>
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+<style>
+  :root{
+    --green:#0e6b4f;
+    --green-dark:#0a4d39;
+    --gold:#c9a227;
+    --light:#f5f7f5;
+    --text:#1e2b26;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Vazirmatn',Tahoma,sans-serif;}
+  body{background:var(--light);color:var(--text);line-height:1.8;}
+  a{text-decoration:none;color:inherit;}
+
+  /* ---------- هدر ---------- */
+  header{
+    background:linear-gradient(135deg,var(--green-dark),var(--green));
+    color:#fff;padding:15px 5%;
+    display:flex;justify-content:space-between;align-items:center;
+    position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(0,0,0,.15);
+  }
+  .logo{display:flex;align-items:center;gap:10px;font-size:1.3rem;font-weight:bold;}
+  .logo span{color:var(--gold);}
+  nav ul{display:flex;gap:20px;list-style:none;}
+  nav a{color:#fff;font-size:.95rem;transition:.3s;}
+  nav a:hover{color:var(--gold);}
+  .menu-btn{display:none;background:none;border:0;color:#fff;font-size:1.5rem;cursor:pointer;}
+
+  /* ---------- هیرو ---------- */
+  .hero{
+    min-height:70vh;display:flex;flex-direction:column;
+    justify-content:center;align-items:center;text-align:center;
+    background:linear-gradient(rgba(14,107,79,.85),rgba(10,77,57,.9)),
+      url('https://images.unsplash.com/photo-1585036156171-384164a8c675?w=1600') center/cover;
+    color:#fff;padding:40px 5%;
+  }
+  .hero h1{font-size:2.8rem;margin-bottom:15px;}
+  .hero h1 span{color:var(--gold);}
+  .hero p{max-width:650px;font-size:1.1rem;opacity:.95;}
+  .btn{
+    display:inline-block;margin-top:25px;padding:12px 32px;
+    background:var(--gold);color:#1a1a1a;border-radius:30px;
+    font-weight:bold;transition:.3s;border:none;cursor:pointer;
+  }
+  .btn:hover{background:#e0b52e;transform:translateY(-2px);}
+
+  /* ---------- بخش‌ها ---------- */
+  section{padding:70px 5%;max-width:1200px;margin:auto;}
+  .section-title{
+    text-align:center;font-size:2rem;color:var(--green-dark);
+    margin-bottom:10px;position:relative;
+  }
+  .section-title::after{
+    content:'';display:block;width:80px;height:4px;
+    background:var(--gold);margin:12px auto 40px;border-radius:2px;
+  }
+  .about-text{max-width:800px;margin:auto;text-align:center;font-size:1.05rem;}
+
+  /* ---------- کارت‌ها ---------- */
+  .grid{display:grid;gap:25px;}
+  .grid-3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));}
+  .grid-4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));}
+
+  .card{
+    background:#fff;border-radius:16px;overflow:hidden;
+    box-shadow:0 4px 20px rgba(0,0,0,.07);transition:.3s;
+  }
+  .card:hover{transform:translateY(-6px);box-shadow:0 10px 30px rgba(0,0,0,.12);}
+  .card img{width:100%;height:180px;object-fit:cover;display:block;}
+  .card-body{padding:18px;}
+  .card-body h3{color:var(--green-dark);margin-bottom:8px;font-size:1.1rem;}
+  .card-body p{font-size:.9rem;opacity:.8;}
+
+  /* ---------- صوت ---------- */
+  .audio-item{background:#fff;border-radius:14px;padding:18px;margin-bottom:15px;
+    box-shadow:0 3px 12px rgba(0,0,0,.06);display:flex;align-items:center;gap:15px;}
+  .audio-item .icon{font-size:1.8rem;color:var(--green);}
+  .audio-item audio{flex:1;height:40px;}
+
+  /* ---------- ویدیو ---------- */
+  .video-item{background:#000;border-radius:14px;overflow:hidden;}
+  .video-item video{width:100%;display:block;}
+  .video-item .caption{padding:12px;background:#fff;text-align:center;font-size:.95rem;}
+
+  /* ---------- گالری ---------- */
+  .gallery img{width:100%;height:200px;object-fit:cover;border-radius:14px;
+    transition:.3s;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.08);}
+  .gallery img:hover{transform:scale(1.04);}
+
+  /* ---------- نظرات ---------- */
+  .comment-box{max-width:700px;margin:auto;background:#fff;padding:30px;
+    border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.07);}
+  .comment-box input,.comment-box textarea{
+    width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;
+    border-radius:10px;font-family:inherit;font-size:.95rem;
+  }
+  .comment-box textarea{min-height:110px;resize:vertical;}
+  .comments-list{margin-top:25px;}
+  .single-comment{background:var(--light);padding:14px;border-radius:10px;margin-bottom:12px;}
+  .single-comment strong{color:var(--green-dark);}
+
+  /* ---------- ارتباطات ---------- */
+  .social-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:18px;}
+  .social-item{
+    display:flex;flex-direction:column;align-items:center;gap:8px;
+    padding:22px;background:#fff;border-radius:16px;
+    box-shadow:0 3px 15px rgba(0,0,0,.07);transition:.3s;text-align:center;
+  }
+  .social-item:hover{transform:translateY(-5px);}
+  .social-item .icon{font-size:2rem;}
+  .social-item span{font-size:.9rem;font-weight:bold;}
+
+  /* ---------- فوتر ---------- */
+  footer{background:var(--green-dark);color:#fff;text-align:center;padding:35px 5%;margin-top:40px;}
+  footer p{opacity:.85;font-size:.9rem;}
+  footer .brand{color:var(--gold);font-weight:bold;}
+
+  /* ---------- ریسپانسیو ---------- */
+  @media(max-width:768px){
+    nav ul{display:none;flex-direction:column;position:absolute;top:65px;
+      right:0;left:0;background:var(--green-dark);padding:20px;gap:15px;}
+    nav ul.active{display:flex;}
+    .menu-btn{display:block;}
+    .hero h1{font-size:2rem;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ======= هدر ======= -->
+<header>
+  <div class="logo">🕌 پیام <span>اسلام</span></div>
+  <button class="menu-btn" onclick="document.querySelector('nav ul').classList.toggle('active')">☰</button>
+  <nav>
+    <ul>
+      <li><a href="#about">درباره ما</a></li>
+      <li><a href="#choir">گروه سرود</a></li>
+      <li><a href="#audio">صوت‌ها</a></li>
+      <li><a href="#video">ویدیوها</a></li>
+      <li><a href="#gallery">تصاویر</a></li>
+      <li><a href="#comments">نظرات</a></li>
+      <li><a href="#contact">ارتباطات</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ======= هیرو ======= -->
+<div class="hero">
+  <h1>تشکل فرهنگی <span>پیام اسلام</span></h1>
+  <p>رساندن پیام نورانی اسلام به نسل جوان از طریق هنر، سرود، صوت و رسانه — با زبان دل‌نشین.</p>
+  <a href="#about" class="btn">بیشتر بدانید</a>
+</div>
+
+<!-- ======= درباره ما ======= -->
+<section id="about">
+  <h2 class="section-title">درباره ما</h2>
+  <p class="about-text">
+    تشکل <b>پیام اسلام</b> مجموعه‌ای فرهنگی، هنری و مذهبی است که با هدف ترویج معارف اسلامی
+    و انقلابی در میان جوانان و نوجوانان فعالیت می‌کند. این تشکل در قالب گروه سرود، تولید
+    محتوای صوتی و تصویری، برگزاری همایش‌ها و جلسات معنوی، در مسیر تعالی معنوی و بصیرت
+    دینی گام برمی‌دارد.
+  </p>
+</section>
+
+<!-- ======= گروه سرود ======= -->
+<section id="choir">
+  <h2 class="section-title">گروه سرود</h2>
+  <div class="grid grid-3">
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1519892300165-cb5542fb47c7?w=800" alt="گروه سرود">
+      <div class="card-body">
+        <h3>🎼 اجرای زنده</h3>
+        <p>اجراهای زیبای گروه سرود در مناسبت‌های ملی و مذهبی.</p>
+      </div>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1465847899084-d164df4dedc6?w=800" alt="تمرین سرود">
+      <div class="card-body">
+        <h3>🎤 تمرین گروه</h3>
+        <p>جلسات هفتگی تمرین با حضور مربیان مجرب و حرفه‌ای.</p>
+      </div>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800" alt="اجرا">
+      <div class="card-body">
+        <h3>🎶 تولید آثار</h3>
+        <p>تولید نماهنگ‌ها و سرودهای ماندگار با مضامین دینی.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= صوت‌ها ======= -->
+<section id="audio">
+  <h2 class="section-title">صوت‌ها</h2>
+  <div class="audio-item">
+    <div class="icon">🔊</div>
+    <div style="flex:1">
+      <strong>سرود: ای مسلمانان</strong>
+      <audio controls src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+    </div>
+  </div>
+  <div class="audio-item">
+    <div class="icon">🔊</div>
+    <div style="flex:1">
+      <strong>مداحی: شب عاشورا</strong>
+      <audio controls src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"></audio>
+    </div>
+  </div>
+  <div class="audio-item">
+    <div class="icon">🔊</div>
+    <div style="flex:1">
+      <strong>سخنرانی: بصیرت دینی</strong>
+      <audio controls src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"></audio>
+    </div>
+  </div>
+</section>
+
+<!-- ======= ویدیوها ======= -->
+<section id="video">
+  <h2 class="section-title">ویدیوها</h2>
+  <div class="grid grid-3">
+    <div class="video-item">
+      <video controls poster="https://images.unsplash.com/photo-1524230572899-a752b3835840?w=600">
+        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+      </video>
+      <div class="caption">نماهنگ پیام اسلام</div>
+    </div>
+    <div class="video-item">
+      <video controls poster="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=600">
+        <source src="https://www.w3schools.com/html/movie.mp4" type="video/mp4">
+      </video>
+      <div class="caption">اجرای گروه سرود در همایش</div>
+    </div>
+    <div class="video-item">
+      <video controls poster="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600">
+        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+      </video>
+      <div class="caption">گزارش تصویری مراسم</div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= تصاویر ======= -->
+<section id="gallery">
+  <h2 class="section-title">تصاویر</h2>
+  <div class="grid grid-4 gallery">
+    <img src="https://images.unsplash.com/photo-1519892300165-cb5542fb47c7?w=600" alt="تصویر ۱">
+    <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600" alt="تصویر ۲">
+    <img src="https://images.unsplash.com/photo-1465847899084-d164df4dedc6?w=600" alt="تصویر ۳">
+    <img src="https://images.unsplash.com/photo-1524230572899-a752b3835840?w=600" alt="تصویر ۴">
+    <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=600" alt="تصویر ۵">
+    <img src="https://images.unsplash.com/photo-1585036156171-384164a8c675?w=600" alt="تصویر ۶">
+    <img src="https://images.unsplash.com/photo-1519892300165-cb5542fb47c7?w=600" alt="تصویر ۷">
+    <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600" alt="تصویر ۸">
+  </div>
+</section>
+
+<!-- ======= نظرات ======= -->
+<section id="comments">
+  <h2 class="section-title">نظرات شما</h2>
+  <div class="comment-box">
+    <input type="text" id="name" placeholder="نام شما">
+    <textarea id="message" placeholder="نظر خود را بنویسید..."></textarea>
+    <button class="btn" onclick="addComment()">ارسال نظر</button>
+    <div class="comments-list" id="commentsList"></div>
+  </div>
+</section>
+
+<!-- ======= ارتباطات ======= -->
+<section id="contact">
+  <h2 class="section-title">ارتباط با ما</h2>
+  <div class="social-grid">
+    <a href="https://t.me/yourchannel" target="_blank" class="social-item">
+      <div class="icon">✈️</div><span>تلگرام</span>
+    </a>
+    <a href="https://instagram.com/yourpage" target="_blank" class="social-item">
+      <div class="icon">📸</div><span>اینستاگرام</span>
+    </a>
+    <a href="https://eitaa.com/yourchannel" target="_blank" class="social-item">
+      <div class="icon">📢</div><span>ایتا</span>
+    </a>
+    <a href="https://rubika.ir/yourchannel" target="_blank" class="social-item">
+      <div class="icon">💠</div><span>روبیکا</span>
+    </a>
+    <a href="https://wa.me/989xxxxxxxxx" target="_blank" class="social-item">
+      <div class="icon">💬</div><span>واتساپ</span>
+    </a>
+    <a href="mailto:info@payam-islam.com" class="social-item">
+      <div class="icon">📧</div><span>ایمیل</span>
+    </a>
+  </div>
+</section>
+
+<!-- ======= فوتر ======= -->
+<footer>
+  <p><span class="brand">پیام اسلام</span> — رساندن نور به دل‌ها</p>
+  <p>© ۱۴۰۴ تمامی حقوق محفوظ است.</p>
+</footer>
+
+<script>
+  // افزودن نظر
+  function addComment(){
+    const name = document.getElementById('name').value.trim();
+    const msg  = document.getElementById('message').value.trim();
+    if(!name || !msg){alert('لطفاً نام و نظر خود را وارد کنید.');return;}
+    const box = document.createElement('div');
+    box.className = 'single-comment';
+    box.innerHTML = `<strong>${name}</strong><p>${msg}</p>`;
+    document.getElementById('commentsList').prepend(box);
+    document.getElementById('name').value = '';
+    document.getElementById('message').value = '';
+  }
+
+  // اسکرول نرم
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',e=>{
+      e.preventDefault();
+      document.querySelector(a.getAttribute('href'))
+        .scrollIntoView({behavior:'smooth'});
+    });
+  });
+</script>
+</body>
+</html>
